@@ -1,0 +1,101 @@
+// This is your Prisma schema file
+// Learn more: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  PATIENT
+  DOCTOR
+  ADMIN
+}
+
+enum AppointmentStatus {
+  BOOKED
+  PAID
+  COMPLETED
+  CANCELLED
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String
+  name      String
+  phone     String?
+  role      UserRole @default(PATIENT)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  doctor              Doctor?
+  patientAppointments Appointment[] @relation("PatientAppointments")
+}
+
+model Doctor {
+  id            String  @id @default(uuid())
+  userId        String  @unique
+  specialty     String
+  locationLat   Float?
+  locationLng   Float?
+  bio           String?
+  fee           Float   @default(500)
+  availability  Json?   // { "monday": ["09:00-12:00", "14:00-17:00"], ... }
+
+  // Relations
+  user               User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  doctorAppointments Appointment[] @relation("DoctorAppointments")
+
+  @@index([specialty])
+}
+
+model Appointment {
+  id         String            @id @default(uuid())
+  patientId  String
+  doctorId   String
+  specialty  String
+  datetime   DateTime
+  status     AppointmentStatus @default(BOOKED)
+  paymentId  String?
+  createdAt  DateTime          @default(now())
+  updatedAt  DateTime          @updatedAt
+
+  // Relations
+  patient      User          @relation("PatientAppointments", fields: [patientId], references: [id])
+  doctor       Doctor        @relation("DoctorAppointments", fields: [doctorId], references: [id])
+  consultation Consultation?
+
+  @@index([patientId])
+  @@index([doctorId])
+  @@index([datetime])
+}
+
+model Consultation {
+  id            String   @id @default(uuid())
+  appointmentId String   @unique
+  videoRoomId   String?
+  chatLog       Json?    // Array of { sender, message, timestamp }
+  transcript    String?  @db.Text
+  notes         String?  @db.Text
+  createdAt     DateTime @default(now())
+  endedAt       DateTime?
+
+  // Relations
+  appointment Appointment @relation(fields: [appointmentId], references: [id], onDelete: Cascade)
+}
+
+model AuditLog {
+  id        String   @id @default(uuid())
+  action    String
+  actorId   String?
+  details   Json?
+  timestamp DateTime @default(now())
+
+  @@index([timestamp])
+}

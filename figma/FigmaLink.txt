@@ -1,0 +1,24 @@
+# Figma Design Link
+
+Paste your Figma design link here.
+
+Example:
+https://www.figma.com/file/XXXXX/TeleCare-Design
+
+---
+
+## Pages to design:
+- Landing / Home
+- Login / Signup
+- Patient Dashboard
+- Book Appointment Form
+- Doctor List (with filters)
+- Payment Confirmation
+- Consultation Room (Video + Chat + Transcription)
+- Appointment History
+
+## Components to export:
+- Header, Footer
+- AppointmentCard, DoctorCard
+- Button, Input, Form elements
+- Color tokens, Typography scale
