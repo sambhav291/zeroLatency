@@ -7,7 +7,7 @@ import { getUser } from '../../../lib/auth';
 import { useSocket } from '../../../hooks/useSocket';
 import JitsiVideo from '../../../components/JitsiVideo';
 import ChatPanel from '../../../components/ChatPanel';
-import TranscriptionPanel from '../../../components/TranscriptionPanel';
+import LiveTranscription from '../../../components/LiveTranscription';
 
 export default function ConsultationRoomPage() {
   const router = useRouter();
@@ -63,6 +63,10 @@ export default function ConsultationRoomPage() {
     if (consultation) {
       sendMessage(consultation.id, message);
     }
+  };
+
+  const handleTranscriptUpdate = (text: string) => {
+    setTranscript(text);
   };
 
   const handleEndConsultation = async () => {
@@ -126,15 +130,18 @@ export default function ConsultationRoomPage() {
 
         {/* Right: Chat & Transcription */}
         <div className="w-96 flex flex-col gap-6">
-          <div className="flex-1">
+          <div className="flex-1 min-h-0">
             <ChatPanel
               messages={messages}
               onSendMessage={handleSendMessage}
               currentUserId={user?.id || ''}
             />
           </div>
-          <div className="flex-1">
-            <TranscriptionPanel transcript={transcript} isLive={true} />
+          <div className="flex-1 min-h-0">
+            <LiveTranscription
+              transcript={transcript}
+              onTranscriptUpdate={handleTranscriptUpdate}
+            />
           </div>
         </div>
       </div>
