@@ -11,10 +11,10 @@
 **TeleCare** is a full-stack telemedicine platform that enables patients to:
 - Browse doctors by specialty and location
 - Book appointments with time-slot selection
-- Complete secure test payments (Razorpay integration)
-- Join video consultations (Daily.co)
-- Chat in real-time during sessions
-- View live transcription (OpenAI Whisper/DeepGram)
+- Complete secure test payments (mock Razorpay integration)
+- Join **REAL video consultations** (Jitsi Meet - 100% FREE, no API key)
+- Chat in real-time during sessions via Socket.IO
+- View live transcription (mock OpenAI Whisper/DeepGram)
 - Access consultation history and records
 
 **Designed for**: Campus hackathon submission to **VEERSA**  
@@ -48,9 +48,9 @@
 - **JWT** authentication
 
 ### Integrations
-- **Daily.co**: Video consultation embed
-- **Razorpay** (test mode): Payment gateway
-- **OpenAI Whisper / DeepGram**: Transcription service (stub for MVP)
+- **Jitsi Meet**: FREE open-source video conferencing (no API key needed!)
+- **Razorpay** (mock): Payment gateway stub for MVP
+- **OpenAI Whisper / DeepGram** (mock): Transcription service stub
 
 ### DevOps
 - **GitHub** (public repo, multiple commits)
