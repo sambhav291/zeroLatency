@@ -1,9 +1,6 @@
 # Figma Design Link
 
-Paste your Figma design link here.
-
-Example:
-https://www.figma.com/file/XXXXX/TeleCare-Design
+https://www.figma.com/make/7nDMWYVGWQZU9bBOzCSBwy/Telehealth-Application-Design?fullscreen=1
 
 ---
 

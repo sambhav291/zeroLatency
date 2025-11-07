@@ -1,4 +1,7 @@
-import axios from 'axios';
+/**
+ * Video Room Service - Jitsi Meet Integration (100% FREE)
+ * No API key needed - uses public Jitsi infrastructure
+ */
 
 interface VideoRoom {
   name: string;
@@ -6,18 +9,27 @@ interface VideoRoom {
   privacy: string;
 }
 
+/**
+ * Creates a Jitsi Meet video room
+ * Jitsi is free, open-source, and doesn't require API keys
+ */
 export const createVideoRoom = async (appointmentId: string): Promise<VideoRoom> => {
-  // Mock implementation - returns a demo room
-  // In production, use Daily.co API
-  
+  // Generate unique room name using appointment ID
   const roomName = `telecare-${appointmentId}`;
   
-  // Mock response
-  return {
+  // Use public Jitsi Meet server (free, no limits for reasonable use)
+  // Alternative: 8x8.vc (also free) or self-host Jitsi for production
+  const jitsiDomain = 'meet.jit.si';
+  
+  const room: VideoRoom = {
     name: roomName,
-    url: `https://${process.env.DAILY_DOMAIN || 'your-domain.daily.co'}/${roomName}`,
+    url: `https://${jitsiDomain}/${roomName}`,
     privacy: 'private'
   };
+
+  console.log(`✅ Created Jitsi video room: ${room.url}`);
+  
+  return room;
 };
 
 // Real Daily.co implementation (commented out for now):

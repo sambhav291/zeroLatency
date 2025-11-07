@@ -5,7 +5,7 @@ import { useRouter, useParams } from 'next/navigation';
 import api from '../../../lib/api';
 import { getUser } from '../../../lib/auth';
 import { useSocket } from '../../../hooks/useSocket';
-import VideoEmbed from '../../../components/VideoEmbed';
+import JitsiVideo from '../../../components/JitsiVideo';
 import ChatPanel from '../../../components/ChatPanel';
 import TranscriptionPanel from '../../../components/TranscriptionPanel';
 
@@ -15,7 +15,7 @@ export default function ConsultationRoomPage() {
   const appointmentId = params.id as string;
 
   const [consultation, setConsultation] = useState<any>(null);
-  const [videoUrl, setVideoUrl] = useState('');
+  const [roomName, setRoomName] = useState('');
   const [loading, setLoading] = useState(true);
   const [transcript, setTranscript] = useState('');
 
@@ -37,7 +37,11 @@ export default function ConsultationRoomPage() {
       // Start or get existing consultation
       const res = await api.post(`/consultations/${appointmentId}/start`);
       setConsultation(res.data.consultation);
-      setVideoUrl(res.data.videoUrl);
+      
+      // Extract room name from Jitsi URL
+      const url = res.data.videoUrl;
+      const roomNameFromUrl = url.split('/').pop();
+      setRoomName(roomNameFromUrl || `telecare-${appointmentId}`);
 
       // Join socket room
       joinRoom(res.data.consultation.id);
@@ -112,8 +116,12 @@ export default function ConsultationRoomPage() {
       {/* Main Content */}
       <div className="flex-1 flex p-6 gap-6 overflow-hidden">
         {/* Left: Video */}
-        <div className="flex-1">
-          <VideoEmbed roomUrl={videoUrl} />
+        <div className="flex-1 min-h-0">
+          <JitsiVideo
+            roomName={roomName}
+            userName={user?.name || 'Anonymous'}
+            onEndCall={handleEndConsultation}
+          />
         </div>
 
         {/* Right: Chat & Transcription */}
